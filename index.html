@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07152d">
+  <title>RailConnect India</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; font-family: Arial, sans-serif; background: #07152d; color: white }
+    header { padding: 20px; background: #0d2040; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0 }
+    .logo { font-size: 21px; font-weight: bold; color: #52d8ff }
+    main { max-width: 850px; margin: auto; padding: 18px }
+    .hero { padding: 25px; border-radius: 20px; background: linear-gradient(135deg, #123d70, #087d9c); box-shadow: 0 8px 30px #0005 }
+    .hero h1 { font-size: 28px; margin-bottom: 8px }
+    .hero p { color: #d8f5ff }
+    .card { background: #102544; border: 1px solid #244365; padding: 18px; border-radius: 16px; margin-top: 17px }
+    h2 { font-size: 19px }
+    input { width: 100%; padding: 14px; margin: 7px 0; background: #071a32; color: white; border: 1px solid #355779; border-radius: 10px; font-size: 15px }
+    button { padding: 13px; border: 0; border-radius: 10px; background: #21c7e8; color: #04182c; font-weight: bold; cursor: pointer }
+    .primary { width: 100%; margin-top: 10px }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 15px }
+    .service { background: #102d4d; padding: 18px; border: 1px solid #315274; border-radius: 14px; text-align: center; cursor: pointer }
+    .service span { font-size: 27px; display: block; margin-bottom: 9px }
+    .service:hover { background: #17446a }
+    nav { position: sticky; bottom: 0; background: #0d2040; display: flex; justify-content: space-around; padding: 12px 3px; border-top: 1px solid #34506e }
+    nav button { background: transparent; color: white; font-size: 12px; padding: 8px 5px }
+    nav button.active { color: #52d8ff }
+    .page { display: none }
+    .page.active { display: block }
+    .result { color: #8feaff; line-height: 1.7 }
+    footer { text-align: center; padding: 20px; color: #9bb0c8 }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🚆 RailConnect India</div>
+    <button onclick="showPage('premium')">👑 Premium</button>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="hero">
+        <h1>Welcome to RailConnect India</h1>
+        <p>Your journey, our priority.</p>
+        <p>Discover trains. Check status. Plan journeys.</p>
+      </div>
+
+      <div class="card">
+        <h2>🔍 Find Your Train</h2>
+        <input id="from" placeholder="From Station (e.g. Patna)">
+        <input id="to" placeholder="To Station (e.g. Delhi)">
+        <input id="date" type="date">
+        <button class="primary" onclick="searchTrain()">Search Trains</button>
+        <div id="trainResult" class="result"></div>
+      </div>
+
+      <h2>Railway Services</h2>
+      <div class="grid">
+        <div class="service" onclick="showPage('pnr')"><span>🎫</span>PNR Status</div>
+        <div class="service" onclick="showPage('live')"><span>🚄</span>Live Train Status</div>
+        <div class="service" onclick="showPage('schedule')"><span>🕒</span>Train Schedule</div>
+        <div class="service" onclick="showPage('premium')"><span>👑</span>Premium</div>
+      </div>
+    </section>
+
+    <section id="pnr" class="page">
+      <div class="card">
+        <h2>🎫 PNR Status</h2>
+        <input id="pnrNumber" placeholder="Enter 10 digit PNR" maxlength="10" inputmode="numeric">
+        <button class="primary" onclick="checkPNR()">Check PNR</button>
+        <div id="pnrResult" class="result"></div>
+      </div>
+    </section>
+
+    <section id="live" class="page">
+      <div class="card">
+        <h2>🚄 Live Train Status</h2>
+        <input id="trainNumber" placeholder="Enter Train Number">
+        <button class="primary" onclick="checkLive()">Check Status</button>
+        <div id="liveResult" class="result"></div>
+      </div>
+    </section>
+
+    <section id="schedule" class="page">
+      <div class="card">
+        <h2>🕒 Train Schedule</h2>
+        <p>Search a train to view its timetable.</p>
+        <input placeholder="Train name or number">
+        <button class="primary" onclick="alert('Connect an authorized timetable API to enable this service.')">Search Schedule</button>
+      </div>
+    </section>
+
+    <section id="premium" class="page">
+      <div class="card">
+        <h2>👑 RailConnect Premium</h2>
+        <p>Premium membership concept</p>
+        <p>✓ Personal journey dashboard</p>
+        <p>✓ Saved favourite trains</p>
+        <p>✓ Custom travel alerts</p>
+        <p>✓ Ad-free experience</p>
+        <h2>Coming Soon</h2>
+        <p>Payment and membership will be connected later.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button class="active" onclick="showPage('home',this)">🏠 Home</button>
+    <button onclick="showPage('pnr',this)">🎫 PNR</button>
+    <button onclick="showPage('live',this)">🚄 Live</button>
+    <button onclick="showPage('schedule',this)">🕒 Schedule</button>
+    <button onclick="showPage('premium',this)">👑 Premium</button>
+  </nav>
+
+  <footer>RailConnect India © 2026<br>Independent railway information project.</footer>
+
+  <script>
+    function showPage(id, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function searchTrain() {
+      const from = document.getElementById('from').value.trim();
+      const to = document.getElementById('to').value.trim();
+      const date = document.getElementById('date').value;
+      const result = document.getElementById('trainResult');
+      if (!from || !to || !date) {
+        result.innerText = 'Please enter From, To and Journey Date.';
+        return;
+      }
+      if (from.toLowerCase() === to.toLowerCase()) {
+        result.innerText = 'From and To stations must be different.';
+        return;
+      }
+      result.innerText = 'Search form ready! Real train results require an authorized railway data API.';
+    }
+
+    function checkPNR() {
+      const p = document.getElementById('pnrNumber').value.trim();
+      const r = document.getElementById('pnrResult');
+      if (!/^[0-9]{10}$/.test(p)) {
+        r.innerText = 'Please enter a valid 10-digit PNR number.';
+        return;
+      }
+      r.innerText = 'Demo only: Connect an authorized PNR service to retrieve actual status.';
+    }
+
+    function checkLive() {
+      const n = document.getElementById('trainNumber').value.trim();
+      const r = document.getElementById('liveResult');
+      if (!/^[0-9]{4,6}$/.test(n)) {
+        r.innerText = 'Enter a valid train number (4–6 digits).';
+        return;
+      }
+      r.innerText = 'Demo only: Connect an authorized live train data source.';
+    }
+  </script>
+</body>
+</html>

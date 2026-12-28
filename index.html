@@ -23,6 +23,11 @@
     .service { background: #102d4d; padding: 18px; border: 1px solid #315274; border-radius: 14px; text-align: center; cursor: pointer }
     .service span { font-size: 27px; display: block; margin-bottom: 9px }
     .service:hover { background: #17446a }
+    .helpline-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+    .helpline { background: #173454; border: 1px solid #35648a; border-radius: 14px; padding: 16px }
+    .helpline strong { display: block; color: #ffcf70; font-size: 24px; margin: 6px 0 }
+    .helpline a { color: #52d8ff; text-decoration: none; font-weight: bold }
+    .warning { color: #ffd8a8; background: #3a2a16; border: 1px solid #70522f; border-radius: 12px; padding: 12px }
     nav { position: sticky; bottom: 0; background: #0d2040; display: flex; justify-content: space-around; padding: 12px 3px; border-top: 1px solid #34506e }
     nav button { background: transparent; color: white; font-size: 12px; padding: 8px 5px }
     nav button.active { color: #52d8ff }
@@ -30,6 +35,7 @@
     .page.active { display: block }
     .result { color: #8feaff; line-height: 1.7 }
     footer { text-align: center; padding: 20px; color: #9bb0c8 }
+    @media (max-width: 480px) { .helpline-grid { grid-template-columns: 1fr } }
   </style>
 </head>
 <body>
@@ -60,7 +66,7 @@
         <div class="service" onclick="showPage('pnr')"><span>🎫</span>PNR Status</div>
         <div class="service" onclick="showPage('live')"><span>🚄</span>Live Train Status</div>
         <div class="service" onclick="showPage('schedule')"><span>🕒</span>Train Schedule</div>
-        <div class="service" onclick="showPage('premium')"><span>👑</span>Premium</div>
+        <div class="service" onclick="showPage('safety')"><span>🛡️</span>Safety Helplines</div>
       </div>
     </section>
 
@@ -91,6 +97,23 @@
       </div>
     </section>
 
+    <section id="safety" class="page">
+      <div class="card">
+        <h2>🛡️ Railway and National Safety Helplines</h2>
+        <p class="warning">Emergency ho toh turant number par call karein. Ye listed numbers verified government/national emergency categories hain.</p>
+        <div class="helpline-grid">
+          <div class="helpline"><span>Railway General Helpline</span><strong>139</strong><a href="tel:139">Call 139</a></div>
+          <div class="helpline"><span>Railway Passenger Enquiry</span><strong>138</strong><a href="tel:138">Call 138</a></div>
+          <div class="helpline"><span>Railway Security / RPF</span><strong>182</strong><a href="tel:182">Call 182</a></div>
+          <div class="helpline"><span>National Emergency Helpline</span><strong>112</strong><a href="tel:112">Call 112</a></div>
+          <div class="helpline"><span>Police</span><strong>100</strong><a href="tel:100">Call 100</a></div>
+          <div class="helpline"><span>Ambulance</span><strong>108</strong><a href="tel:108">Call 108</a></div>
+          <div class="helpline"><span>Women Helpline</span><strong>1091</strong><a href="tel:1091">Call 1091</a></div>
+          <div class="helpline"><span>Child Helpline</span><strong>1098</strong><a href="tel:1098">Call 1098</a></div>
+        </div>
+      </div>
+    </section>
+
     <section id="premium" class="page">
       <div class="card">
         <h2>👑 RailConnect Premium</h2>
@@ -110,7 +133,7 @@
     <button onclick="showPage('pnr',this)">🎫 PNR</button>
     <button onclick="showPage('live',this)">🚄 Live</button>
     <button onclick="showPage('schedule',this)">🕒 Schedule</button>
-    <button onclick="showPage('premium',this)">👑 Premium</button>
+    <button onclick="showPage('safety',this)">🛡️ Safety</button>
   </nav>
 
   <footer>RailConnect India © 2026<br>Independent railway information project.</footer>
